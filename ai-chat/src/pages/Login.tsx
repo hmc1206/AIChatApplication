@@ -34,7 +34,7 @@ export default function Login() {
         }
 
         //login
-        login(email, password);
+        login(email);
         //to chat page
         navigate("/chat");
     };
