@@ -1,4 +1,5 @@
 import { useChat } from "../../context/ChatContext";
+import ChatRoomItem from "./ChatRoomItem";
 
 /*
     Sidebar
@@ -29,19 +30,14 @@ const Sidebar = () => {
 
       {/* 채팅방 목록 */}
       <div className="flex-1 overflow-y-auto">
-        {rooms.map((room) => (
-          <div
-            key={room.id}
-            className={`cursor-pointer border-b p-4 transition
-                ${
-                  room.id === selectedRoomId
-                    ? "bg-blue-100 font-bold"
-                    : "hover:bg-gray-100"
-                }`}
-          >
-            {room.title}
-          </div>
-        ))}
+        <div className="flex-1 overflow-y-auto">
+            {rooms.map((room) => (
+                <ChatRoomItem
+                key={room.id}
+                room={room}
+                />
+            ))}
+        </div>
       </div>
     </aside>
   );
