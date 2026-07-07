@@ -4,3 +4,9 @@ export interface Message {
     content: string;
     createdAt: Date;
 }
+
+export interface ChatRoom {
+    id: string;
+    title: string;
+    messages: Message[];
+}
